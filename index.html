@@ -1,344 +1,253 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#e92335">
 <title>KP GAMING SHOP</title>
 <style>
 *{box-sizing:border-box}
-:root{--red:#dc252b;--bg:#f4f5f7;--card:#fff;--text:#252b36;--muted:#858b96}
-body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text);padding-bottom:75px}
-body.dark{--bg:#17171b;--card:#24242b;--text:#f4f4f4;--muted:#aaa}
-header{height:70px;background:var(--card);display:flex;align-items:center;gap:9px;padding:8px 12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
-.logo{font-size:17px;font-weight:1000;color:var(--red);flex:1}
-.logo small{display:block;font-size:8px;color:var(--muted);letter-spacing:1px}
-.headerbtn{height:45px;min-width:45px;border:1px solid #ddd;background:var(--card);color:var(--text);border-radius:12px;font-size:21px}
-.userbtn{background:var(--red);color:white;border:0;border-radius:12px;padding:10px;font-weight:bold}
-.hero{margin:12px auto;background:linear-gradient(110deg,#a70e1a,#ed333b);color:white;padding:25px 18px;border-radius:15px;max-width:900px}
-.hero h1{font-size:27px;margin:12px 0}
-.hero p{font-size:13px;line-height:1.6}
-.btn{background:white;color:#d51e2b;border:0;border-radius:9px;padding:12px 16px;font-weight:bold}
-main{max-width:900px;margin:auto;padding:0 10px}
-.section{background:var(--card);padding:17px 14px;border-radius:15px;margin:12px 0;box-shadow:0 2px 9px #0000000b}
-.heading{text-align:center;font-size:19px;font-weight:900;margin:3px 0 18px}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.category{border:1px solid #eee;border-radius:12px;text-align:center;padding:12px 3px}
-.category div{font-size:27px}.category p{font-size:11px;margin:8px 0 0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.product{background:var(--card);border:1px solid #eee;border-radius:13px;padding:10px}
-.product-img{height:110px;border-radius:10px;background:#fff0f0;display:grid;place-items:center;font-size:42px}
-.product h3{font-size:14px;margin:11px 0 7px}
-.product p{font-size:12px;color:var(--muted)}
-.price{color:#df252d;font-weight:900;font-size:16px;margin:9px 0}
-.buy{width:100%;background:var(--red);color:white;border:0;padding:11px;border-radius:9px;font-weight:bold}
-.search,.field{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;background:var(--card);color:var(--text);margin:6px 0}
-.promo{background:linear-gradient(120deg,#fff0e7,#fff);border:1px solid #ffe0c4;border-radius:13px;padding:16px}
-.promo h3{margin:0 0 8px;color:#c82b30}
-.rank{display:flex;justify-content:space-between;padding:13px;border-bottom:1px solid #eee;font-size:14px}
-.footer{text-align:center;color:#888;font-size:12px;padding:25px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid #eee;display:flex;justify-content:space-around;padding:9px 0;z-index:8}
-.bottom button{border:0;background:none;color:var(--text);font-size:11px}
-.bottom span{display:block;font-size:21px;margin-bottom:4px}
-.drawer{display:none;position:fixed;inset:0;background:#0008;z-index:20}
-.drawer.show{display:block}
-.drawerbox{background:var(--card);color:var(--text);width:82%;max-width:330px;height:100%;padding:18px}
-.drawerbox button{display:block;width:100%;padding:15px;text-align:left;border:0;border-bottom:1px solid #eee;background:var(--card);color:var(--text);font-size:15px}
-.modal{display:none;position:fixed;inset:0;background:#0009;z-index:30;align-items:center;justify-content:center;padding:15px}
+body{margin:0;background:#f5f6fa;color:#202331;font-family:Arial,sans-serif}
+header{background:#e92335;color:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.logo{font-size:22px;font-weight:900}
+button{border:0;border-radius:10px;padding:12px 17px;font-weight:bold;cursor:pointer}
+.login{background:white;color:#e92335}
+.hero{margin:18px auto;padding:30px 22px;max-width:1100px;border-radius:18px;background:linear-gradient(120deg,#e92335,#ff6570);color:white}
+.hero h1{font-size:30px;margin:0 0 10px}
+.hero p{line-height:1.6}
+.container{max-width:1100px;margin:auto;padding:15px}
+.section-title{font-size:21px;font-weight:900;margin:25px 0 15px}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.category{background:white;padding:18px 8px;text-align:center;border-radius:13px;font-weight:bold;box-shadow:0 3px 12px #0000000a}
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.product{background:white;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #0000000a}
+.product .pic{height:110px;background:#ffe7e9;display:grid;place-items:center;font-size:42px}
+.product .info{padding:13px}
+.product h3{font-size:15px;margin:0 0 9px}
+.price{color:#e92335;font-weight:900;margin-bottom:12px}
+.buy{background:#e92335;color:white;width:100%}
+footer{text-align:center;padding:30px;color:#777}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:15px}
 .modal.show{display:flex}
-.modalbox{background:var(--card);color:var(--text);padding:20px;border-radius:15px;width:100%;max-width:390px;max-height:90vh;overflow:auto}
-.modalbox button{padding:12px;border:0;border-radius:8px}
-.note{font-size:12px;color:var(--muted);line-height:1.5}
-.status{font-size:13px;margin:10px 0;color:var(--red)}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+.panel{background:white;border-radius:18px;padding:23px;width:100%;max-width:390px;position:relative}
+.panel h2{margin:0 0 8px}
+.panel p{font-size:13px;color:#777;line-height:1.5}
+.close{position:absolute;right:15px;top:12px;background:#f1f1f1}
+input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;margin:8px 0;font-size:15px;outline:none}
+input:focus{border-color:#e92335}
+.submit{background:#e92335;color:white;width:100%;margin-top:10px}
+.switch{text-align:center;margin-top:16px;font-size:14px}
+.switch a{color:#e92335;font-weight:bold;cursor:pointer}
+.message{font-size:13px;margin-top:12px;line-height:1.5;white-space:pre-wrap}
+.notice{background:#fff3f3;padding:12px;border-radius:10px;color:#a52230;font-size:12px;line-height:1.5;margin:12px 0}
+.account-info{font-size:13px;margin:12px 0;word-break:break-all}
+@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}.categories{grid-template-columns:repeat(6,1fr)}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">KP GAMING<small>GAMING STORE</small></div>
-<button class="headerbtn" onclick="dark()">☾</button>
-<button class="userbtn" onclick="account()">♙ Tài khoản</button>
-<button class="headerbtn" onclick="menu()">☰</button>
+ <div class="logo">🔥 KP GAMING</div>
+ <button class="login" onclick="openAccount()">Tài khoản</button>
 </header>
 
-<div class="hero">
-<div style="font-size:12px">✦ CHÀO MỪNG ĐẾN VỚI KP GAMING</div>
-<h1>SHOP GAME ONLINE</h1>
-<p>Mua sắm dễ dàng · Nhiều sản phẩm · Hỗ trợ khách hàng</p>
-<button class="btn" onclick="go('products')">KHÁM PHÁ SHOP →</button>
-</div>
-
-<main>
-<section class="section">
-<div class="heading">Danh mục sản phẩm</div>
-<div class="categories">
-<div class="category" onclick="go('products')"><div>🎮</div><p>Game</p></div>
-<div class="category" onclick="go('products')"><div>👤</div><p>Tài khoản</p></div>
-<div class="category" onclick="go('products')"><div>💎</div><p>Vật phẩm</p></div>
-<div class="category" onclick="go('blind')"><div>🎁</div><p>Túi quà</p></div>
-</div>
+<section class="hero">
+ <h1>KP GAMING SHOP</h1>
+ <p>SHOP GAME UY TÍN - GIAO DIỆN MỚI<br>Chọn sản phẩm và liên hệ hỗ trợ khi cần.</p>
+ <button class="login" onclick="openAccount()">Đăng nhập ngay</button>
 </section>
 
-<section class="section">
-<div class="heading">🔥 Khuyến mãi nổi bật</div>
-<div class="promo">
-<h3>ƯU ĐÃI TẠI KP GAMING</h3>
-<p>Khám phá các sản phẩm và chương trình ưu đãi mới nhất.</p>
-<button class="buy" onclick="go('products')">XEM NGAY</button>
-</div>
-</section>
+<main class="container">
+ <div class="section-title">🎮 Danh mục</div>
+ <div class="categories">
+  <div class="category">🎮 Roblox</div>
+  <div class="category">⚔️ Game</div>
+  <div class="category">🎁 Vật phẩm</div>
+ </div>
 
-<section class="section" id="products">
-<div class="heading">Sản phẩm tại shop</div>
-<input class="search" id="search" placeholder="⌕ Tìm kiếm sản phẩm..." oninput="renderProducts()">
-<div class="note" id="productStatus">Đang tải sản phẩm...</div>
-<div class="grid" id="list"></div>
-</section>
-
-<section class="section" id="blind">
-<div class="heading">🎁 Túi quà game</div>
-<div class="product">
-<div class="product-img">🎁</div>
-<h3>TÚI QUÀ BÍ ẨN</h3>
-<p>Thông tin quà tặng và giá sẽ được công khai trước khi mua.</p>
-<div class="price">Đang cập nhật</div>
-</div>
-</section>
-
-<section class="section">
-<div class="heading">🏆 Bảng xếp hạng</div>
-<div class="rank"><span>🥇 Chưa có dữ liệu</span><strong>---</strong></div>
-<div class="rank"><span>🥈 Chưa có dữ liệu</span><strong>---</strong></div>
-<div class="rank"><span>🥉 Chưa có dữ liệu</span><strong>---</strong></div>
-</section>
-
-<section class="section" id="history">
-<div class="heading">📜 Lịch sử đơn hàng</div>
-<div id="historyList" class="note">Đăng nhập để xem lịch sử đơn hàng.</div>
-</section>
-
-<section class="section">
-<div class="heading">⭐ Đánh giá shop</div>
-<p style="text-align:center;font-size:14px">Đánh giá thực tế sẽ được cập nhật tại đây.</p>
-</section>
-
-<section class="section">
-<div class="heading">💬 Hỗ trợ khách hàng</div>
-<p style="text-align:center;font-size:14px">Liên hệ shop để được tư vấn.</p>
-</section>
+ <div class="section-title">🔥 Sản phẩm nổi bật</div>
+ <div class="products" id="products">
+  <div class="product">
+   <div class="pic">🎮</div>
+   <div class="info">
+    <h3>Sản phẩm Roblox</h3>
+    <div class="price">Liên hệ</div>
+    <button class="buy" onclick="buyProduct('Sản phẩm Roblox')">Mua ngay</button>
+   </div>
+  </div>
+  <div class="product">
+   <div class="pic">🎁</div>
+   <div class="info">
+    <h3>Gói quà bí ẩn</h3>
+    <div class="price">Liên hệ</div>
+    <button class="buy" onclick="buyProduct('Gói quà bí ẩn')">Mua ngay</button>
+   </div>
+  </div>
+ </div>
 </main>
 
-<div class="footer">KP GAMING SHOP<br>© 2026 KPGAMINGSHOP</div>
-
-<div class="bottom">
-<button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>⌂</span>Trang chủ</button>
-<button onclick="go('products')"><span>▦</span>Sản phẩm</button>
-<button onclick="go('blind')"><span>🎁</span>Túi quà</button>
-<button onclick="account()"><span>♙</span>Tài khoản</button>
-</div>
-
-<div class="drawer" id="drawer" onclick="if(event.target===this)menu()">
-<div class="drawerbox">
-<div class="logo">KP GAMING</div>
-<button onclick="go('products')">🎮 Sản phẩm</button>
-<button onclick="go('blind')">🎁 Túi quà</button>
-<button onclick="go('history')">📜 Lịch sử đơn hàng</button>
-<button onclick="account()">♙ Tài khoản</button>
-<button onclick="menu()">✕ Đóng</button>
-</div>
-</div>
+<footer>© 2026 KP GAMING SHOP</footer>
 
 <div class="modal" id="accountModal">
-<div class="modalbox">
-<div style="display:flex;justify-content:space-between;align-items:center">
-<h3>Tài khoản KP GAMING</h3>
-<button onclick="account()" style="background:#eee">✕</button>
-</div>
-<div id="authForms">
-<input class="field" id="email" type="email" placeholder="Địa chỉ email">
-<input class="field" id="password" type="password" placeholder="Mật khẩu (ít nhất 6 ký tự)">
-<button class="buy" onclick="registerUser()">ĐĂNG KÝ</button>
-<button class="buy" style="margin-top:8px;background:#333" onclick="loginUser()">ĐĂNG NHẬP</button>
-</div>
-<div id="userInfo" style="display:none">
-<p id="userEmail"></p>
-<button class="buy" onclick="loadHistory()">XEM ĐƠN HÀNG CỦA TÔI</button>
-<button class="buy" style="margin-top:8px;background:#555" onclick="logoutUser()">ĐĂNG XUẤT</button>
-</div>
-<div class="status" id="authStatus"></div>
-<p class="note">Tài khoản này dùng email riêng của khách hàng, không phải tài khoản game. Không nhập mật khẩu Roblox tại đây.</p>
-</div>
-</div>
+ <div class="panel">
+  <button class="close" onclick="closeAccount()">✕</button>
+  <h2 id="formTitle">Đăng nhập</h2>
+  <p id="formDesc">Đăng nhập tài khoản KP GAMING của bạn.</p>
 
-<div class="modal" id="orderModal">
-<div class="modalbox">
-<div style="display:flex;justify-content:space-between">
-<h3>Đặt đơn hàng</h3>
-<button onclick="closeOrder()" style="background:#eee">✕</button>
-</div>
-<p id="orderProduct"></p>
-<p id="orderPrice" class="price"></p>
-<input id="orderNote" class="field" placeholder="Ghi chú đơn hàng (không bắt buộc)">
-<button class="buy" onclick="submitOrder()">XÁC NHẬN ĐẶT ĐƠN</button>
-<p class="note">Đây là yêu cầu đặt đơn, chưa phải xác nhận thanh toán. Shop cần xác nhận đơn riêng.</p>
-<div class="status" id="orderStatus"></div>
-</div>
+  <div class="notice">
+   Tài khoản này dùng email riêng của khách hàng, không phải tài khoản game. Không nhập mật khẩu Roblox tại đây.
+  </div>
+
+  <input id="email" type="email" placeholder="Email của bạn" autocomplete="email">
+  <input id="password" type="password" placeholder="Mật khẩu (ít nhất 6 ký tự)" autocomplete="current-password">
+
+  <button class="submit" id="submitBtn" onclick="submitAccount()">Đăng nhập</button>
+  <div class="message" id="message"></div>
+  <div class="switch" id="switchText">
+   Chưa có tài khoản? <a onclick="switchMode()">Đăng ký</a>
+  </div>
+  <div id="loggedBox" style="display:none">
+   <div class="account-info" id="userInfo"></div>
+   <button class="submit" onclick="logout()">Đăng xuất</button>
+  </div>
+ </div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
 <script>
 const firebaseConfig = {
-  apiKey: "AIzaSyCTzbjoVxIAxLi4vR_oe-xMxzQeWCEr27I",
-  authDomain: "kpgamingshop-555.firebaseapp.com",
-  projectId: "kpgamingshop-555",
-  storageBucket: "kpgamingshop-555.firebasestorage.app",
-  messagingSenderId: "746489959126",
-  appId: "1:746489959126:web:66af09e19c9647a5572f77"
+ apiKey: "AIzaSyCTzbjoVxIAxLi4vR_oe-xMxzQeWCEr27I",
+ authDomain: "kpgamingshop-555.firebaseapp.com",
+ projectId: "kpgamingshop-555",
+ storageBucket: "kpgamingshop-555.firebasestorage.app",
+ messagingSenderId: "746489959126",
+ appId: "1:746489959126:web:66af09e19c9647a5572f77",
+ measurementId: "G-CXFCHWBBL2"
 };
 
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
-const db = firebase.firestore();
 
-let products = [
- {id:"demo1",name:"Sản phẩm mẫu 01",price:20000,icon:"🎮"},
- {id:"demo2",name:"Tài khoản game mẫu",price:50000,icon:"👤"},
- {id:"demo3",name:"Vật phẩm game mẫu",price:15000,icon:"💎"},
- {id:"demo4",name:"Gói quà game mẫu",price:30000,icon:"🎁"}
-];
-let selectedProduct = null;
+let registerMode = false;
 
-function money(n){return Number(n||0).toLocaleString("vi-VN")+"đ"}
-function safe(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-
-function renderProducts(){
- const q=document.getElementById("search").value.toLowerCase();
- const data=products.filter(p=>String(p.name).toLowerCase().includes(q));
- document.getElementById("list").innerHTML=data.map(p=>`
- <div class="product">
- <div class="product-img">${safe(p.icon||"🎮")}</div>
- <h3>${safe(p.name)}</h3>
- <p>${safe(p.description||"Sản phẩm tại KP GAMING")}</p>
- <div class="price">${money(p.price)}</div>
- <button class="buy" onclick="buyProduct('${safe(p.id)}')">ĐẶT HÀNG</button>
- </div>`).join("")||"<p>Không tìm thấy sản phẩm.</p>";
+function openAccount(){
+ document.getElementById("accountModal").classList.add("show");
+ updateAccount();
+}
+function closeAccount(){
+ document.getElementById("accountModal").classList.remove("show");
+}
+function switchMode(){
+ registerMode = !registerMode;
+ document.getElementById("formTitle").textContent = registerMode ? "Tạo tài khoản" : "Đăng nhập";
+ document.getElementById("formDesc").textContent = registerMode ? "Tạo tài khoản KP GAMING mới." : "Đăng nhập tài khoản KP GAMING của bạn.";
+ document.getElementById("submitBtn").textContent = registerMode ? "Đăng ký" : "Đăng nhập";
+ document.getElementById("password").autocomplete = registerMode ? "new-password" : "current-password";
+ document.getElementById("switchText").innerHTML = registerMode
+ ? 'Đã có tài khoản? <a onclick="switchMode()">Đăng nhập</a>'
+ : 'Chưa có tài khoản? <a onclick="switchMode()">Đăng ký</a>';
+ document.getElementById("message").textContent = "";
 }
 
-function listenProducts(){
- db.collection("products").onSnapshot(snapshot=>{
-  if(!snapshot.empty){
-   products=snapshot.docs.map(d=>({id:d.id,...d.data()}));
-   document.getElementById("productStatus").textContent="Sản phẩm từ hệ thống KP GAMING.";
-  }else{
-   document.getElementById("productStatus").textContent="Chưa có sản phẩm trên Firestore. Đang hiển thị sản phẩm mẫu.";
-  }
-  renderProducts();
- },error=>{
-  document.getElementById("productStatus").textContent="Chưa đọc được dữ liệu: "+error.message;
-  renderProducts();
- });
+function showMessage(text,color){
+ const el = document.getElementById("message");
+ el.textContent = text;
+ el.style.color = color || "#d52235";
 }
 
-function buyProduct(id){
- selectedProduct=products.find(p=>p.id===id);
- if(!selectedProduct)return;
- if(!auth.currentUser){
-  alert("Mày cần đăng nhập trước khi đặt đơn.");
-  account();
+async function submitAccount(){
+ const email = document.getElementById("email").value.trim().toLowerCase();
+ const password = document.getElementById("password").value;
+ const btn = document.getElementById("submitBtn");
+
+ if(!email || !password){
+  showMessage("Vui lòng nhập đầy đủ email và mật khẩu.");
   return;
  }
- document.getElementById("orderProduct").textContent=selectedProduct.name;
- document.getElementById("orderPrice").textContent=money(selectedProduct.price);
- document.getElementById("orderNote").value="";
- document.getElementById("orderStatus").textContent="";
- document.getElementById("orderModal").classList.add("show");
-}
-function closeOrder(){document.getElementById("orderModal").classList.remove("show")}
 
-async function submitOrder(){
- const user=auth.currentUser;
- if(!user||!selectedProduct)return;
- const btn=document.querySelector("#orderModal .buy");
- btn.disabled=true;
- try{
-  await db.collection("orders").add({
-   uid:user.uid,
-   email:user.email,
-   productId:selectedProduct.id,
-   productName:selectedProduct.name,
-   price:Number(selectedProduct.price),
-   note:document.getElementById("orderNote").value.trim(),
-   status:"pending",
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-  document.getElementById("orderStatus").textContent="Đã gửi yêu cầu đặt đơn. Shop sẽ kiểm tra và xác nhận.";
-  document.getElementById("orderNote").value="";
- }catch(e){
-  document.getElementById("orderStatus").textContent="Lỗi: "+e.message;
+ const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+ if(!emailPattern.test(email)){
+  showMessage("Email không hợp lệ. Ví dụ: ten@gmail.com");
+  return;
  }
- btn.disabled=false;
+
+ if(password.length < 6){
+  showMessage("Mật khẩu phải có ít nhất 6 ký tự.");
+  return;
+ }
+
+ btn.disabled = true;
+ btn.textContent = "Đang xử lý...";
+ showMessage("Đang kết nối Firebase...", "#777");
+
+ try{
+  if(registerMode){
+   await auth.createUserWithEmailAndPassword(email,password);
+   showMessage("Đăng ký thành công! Tài khoản đã được tạo.", "green");
+  }else{
+   await auth.signInWithEmailAndPassword(email,password);
+   showMessage("Đăng nhập thành công!", "green");
+  }
+ }catch(error){
+  const errors = {
+   "auth/email-already-in-use":"Email này đã được đăng ký. Hãy đăng nhập.",
+   "auth/invalid-email":"Email không hợp lệ. Hãy kiểm tra lại.",
+   "auth/weak-password":"Mật khẩu quá yếu. Hãy dùng ít nhất 6 ký tự.",
+   "auth/user-not-found":"Không tìm thấy tài khoản này.",
+   "auth/wrong-password":"Mật khẩu không chính xác.",
+   "auth/invalid-credential":"Email hoặc mật khẩu không chính xác.",
+   "auth/network-request-failed":"Lỗi mạng. Hãy kiểm tra kết nối Internet.",
+   "auth/too-many-requests":"Bạn thử quá nhiều lần. Hãy đợi một lúc rồi thử lại.",
+   "auth/operation-not-allowed":"Firebase chưa bật đăng nhập Email/Mật khẩu."
+  };
+  showMessage(errors[error.code] || ("Lỗi Firebase: " + error.code + "\n" + error.message));
+ }finally{
+  btn.disabled = false;
+  btn.textContent = registerMode ? "Đăng ký" : "Đăng nhập";
+ }
 }
 
-async function registerUser(){
- const email=document.getElementById("email").value.trim();
- const pass=document.getElementById("password").value;
- setAuthStatus("");
- try{
-  await auth.createUserWithEmailAndPassword(email,pass);
-  setAuthStatus("Đăng ký thành công!");
- }catch(e){setAuthStatus(e.message)}
+function updateAccount(){
+ const user = auth.currentUser;
+ const logged = !!user;
+ document.getElementById("email").style.display = logged ? "none" : "block";
+ document.getElementById("password").style.display = logged ? "none" : "block";
+ document.getElementById("submitBtn").style.display = logged ? "none" : "block";
+ document.getElementById("switchText").style.display = logged ? "none" : "block";
+ document.getElementById("loggedBox").style.display = logged ? "block" : "none";
+ document.getElementById("formTitle").textContent = logged ? "Tài khoản của bạn" : (registerMode ? "Tạo tài khoản" : "Đăng nhập");
+ if(logged){
+  document.getElementById("userInfo").textContent = "Email: " + user.email;
+  document.getElementById("message").textContent = "Bạn đã đăng nhập.";
+ }else{
+  document.getElementById("message").textContent = "";
+ }
 }
-async function loginUser(){
- const email=document.getElementById("email").value.trim();
- const pass=document.getElementById("password").value;
- setAuthStatus("");
- try{
-  await auth.signInWithEmailAndPassword(email,pass);
-  setAuthStatus("Đăng nhập thành công!");
- }catch(e){setAuthStatus(e.message)}
-}
-async function logoutUser(){
- try{await auth.signOut();setAuthStatus("Đã đăng xuất.");}
- catch(e){setAuthStatus(e.message)}
-}
-function setAuthStatus(t){document.getElementById("authStatus").textContent=t}
 
-auth.onAuthStateChanged(user=>{
- const forms=document.getElementById("authForms");
- const info=document.getElementById("userInfo");
- forms.style.display=user?"none":"block";
- info.style.display=user?"block":"none";
- document.getElementById("userEmail").textContent=user?user.email:"";
- if(user)loadHistory();
+async function logout(){
+ await auth.signOut();
+ registerMode = false;
+ switchMode();
+ updateAccount();
+}
+
+auth.onAuthStateChanged(user => {
+ if(document.getElementById("accountModal").classList.contains("show")){
+  updateAccount();
+ }
 });
 
-async function loadHistory(){
- const user=auth.currentUser;
- if(!user){document.getElementById("historyList").textContent="Đăng nhập để xem đơn hàng.";return}
- const box=document.getElementById("historyList");
- box.textContent="Đang tải...";
- try{
-  const snap=await db.collection("orders").where("uid","==",user.uid).get();
-  if(snap.empty){box.textContent="Bạn chưa có đơn hàng.";return}
-  box.innerHTML=snap.docs.map(d=>{
-   const o=d.data();
-   return `<div class="rank"><div><b>${safe(o.productName)}</b><br><small>${safe(o.status||"pending")}</small></div><strong>${money(o.price)}</strong></div>`;
-  }).join("");
- }catch(e){box.textContent="Không tải được đơn hàng: "+e.message}
+function buyProduct(name){
+ if(!auth.currentUser){
+  openAccount();
+  showMessage("Hãy đăng nhập trước khi mua hàng.");
+  return;
+ }
+ alert("Bạn đã chọn: " + name + ". Vui lòng liên hệ hỗ trợ để được hướng dẫn.");
 }
-
-function account(){document.getElementById("accountModal").classList.toggle("show")}
-function menu(){document.getElementById("drawer").classList.toggle("show")}
-function dark(){document.body.classList.toggle("dark")}
-function go(id){
- document.getElementById("drawer").classList.remove("show");
- document.getElementById(id).scrollIntoView({behavior:"smooth"});
-}
-listenProducts();
 </script>
 </body>
 </html>
