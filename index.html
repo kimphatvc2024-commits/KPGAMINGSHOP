@@ -8,22 +8,22 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f5f6fa;color:#202331;font-family:Arial,sans-serif}
-header{background:#e92335;color:white;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+header{background:#e92335;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
 .logo{font-size:22px;font-weight:900}
-button{border:0;border-radius:10px;padding:12px 17px;font-weight:bold;cursor:pointer}
+button{border:0;border-radius:10px;padding:13px 17px;font-weight:bold;cursor:pointer}
 .login{background:white;color:#e92335}
-.hero{margin:18px auto;padding:30px 22px;max-width:1100px;border-radius:18px;background:linear-gradient(120deg,#e92335,#ff6570);color:white}
+.hero{margin:18px auto;padding:32px 22px;max-width:1100px;border-radius:18px;background:linear-gradient(120deg,#e92335,#ff6570);color:white}
 .hero h1{font-size:30px;margin:0 0 10px}
 .hero p{line-height:1.6}
 .container{max-width:1100px;margin:auto;padding:15px}
 .section-title{font-size:21px;font-weight:900;margin:25px 0 15px}
 .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.category{background:white;padding:18px 8px;text-align:center;border-radius:13px;font-weight:bold;box-shadow:0 3px 12px #0000000a}
+.category{background:white;padding:18px 8px;text-align:center;border-radius:13px;font-weight:bold}
 .products{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.product{background:white;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #0000000a}
+.product{background:white;border-radius:14px;overflow:hidden}
 .pic{height:110px;background:#ffe7e9;display:grid;place-items:center;font-size:42px}
 .info{padding:13px}
-.product h3{font-size:15px;margin:0 0 9px}
+.product h3{font-size:15px}
 .price{color:#e92335;font-weight:900;margin-bottom:12px}
 .buy{background:#e92335;color:white;width:100%}
 footer{text-align:center;padding:30px;color:#777}
@@ -33,7 +33,7 @@ footer{text-align:center;padding:30px;color:#777}
 .panel h2{margin:0 0 8px}
 .panel p{font-size:13px;color:#777;line-height:1.5}
 .close{position:absolute;right:15px;top:12px;background:#f1f1f1}
-input{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;margin:8px 0;font-size:15px;outline:none}
+input{display:block;width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;margin:9px 0;font-size:15px;outline:none}
 input:focus{border-color:#e92335}
 .submit{background:#e92335;color:white;width:100%;margin-top:10px}
 .switch{text-align:center;margin-top:16px;font-size:14px}
@@ -45,6 +45,7 @@ input:focus{border-color:#e92335}
 </style>
 </head>
 <body>
+
 <header>
  <div class="logo">🔥 KP GAMING</div>
  <button class="login" onclick="openAccount()">Tài khoản</button>
@@ -52,7 +53,7 @@ input:focus{border-color:#e92335}
 
 <section class="hero">
  <h1>KP GAMING SHOP</h1>
- <p>SHOP GAME UY TÍN - GIAO DIỆN MỚI<br>Chọn sản phẩm và liên hệ hỗ trợ khi cần.</p>
+ <p>SHOP GAME UY TÍN<br>Chọn sản phẩm và liên hệ hỗ trợ khi cần.</p>
  <button class="login" onclick="openAccount()">Đăng nhập ngay</button>
 </section>
 
@@ -63,6 +64,7 @@ input:focus{border-color:#e92335}
   <div class="category">⚔️ Game</div>
   <div class="category">🎁 Vật phẩm</div>
  </div>
+
  <div class="section-title">🔥 Sản phẩm nổi bật</div>
  <div class="products">
   <div class="product">
@@ -83,30 +85,13 @@ input:focus{border-color:#e92335}
   </div>
  </div>
 </main>
+
 <footer>© 2026 KP GAMING SHOP</footer>
 
 <div class="modal" id="accountModal">
  <div class="panel">
   <button class="close" onclick="closeAccount()">✕</button>
-  <h2 id="formTitle">Đăng nhập</h2>
-  <p id="formDesc">Đăng nhập tài khoản KP GAMING của bạn.</p>
-  <div class="notice">
-   Tài khoản này dùng email riêng của khách hàng, không phải tài khoản game. Không nhập mật khẩu Roblox tại đây.
-  </div>
-
-  <input id="email" type="email" placeholder="Email của bạn" autocomplete="email">
-  <input id="password" type="password" placeholder="Mật khẩu" autocomplete="current-password">
-  <input id="confirmPassword" type="password" placeholder="Xác nhận mật khẩu" autocomplete="new-password" style="display:none">
-
-  <button class="submit" id="submitBtn" onclick="submitAccount()">Đăng nhập</button>
-  <div class="message" id="message"></div>
-  <div class="switch" id="switchText">
-   Chưa có tài khoản? <a onclick="switchMode()">Đăng ký</a>
-  </div>
-  <div id="loggedBox" style="display:none">
-   <div class="account-info" id="userInfo"></div>
-   <button class="submit" onclick="logout()">Đăng xuất</button>
-  </div>
+  <div id="accountContent"></div>
  </div>
 </div>
 
@@ -114,7 +99,7 @@ input:focus{border-color:#e92335}
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script>
 const firebaseConfig={
- apiKey:"AIzaSyCTzbjoVxIAxLi4vR_oe-xMxzQeWCEr27I",
+ apiKey:"AIzaSyCTzbjoVxIAx1Li4vR_oe-xMxzQeWCEr27I",
  authDomain:"kpgamingshop-555.firebaseapp.com",
  projectId:"kpgamingshop-555",
  storageBucket:"kpgamingshop-555.firebasestorage.app",
@@ -125,131 +110,151 @@ const firebaseConfig={
 
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth();
-let registerMode=false;
+let mode="login";
 
 function openAccount(){
  document.getElementById("accountModal").classList.add("show");
- updateAccount();
+ renderAccount();
 }
 function closeAccount(){
  document.getElementById("accountModal").classList.remove("show");
 }
-function switchMode(){
- registerMode=!registerMode;
- document.getElementById("formTitle").textContent=registerMode?"Tạo tài khoản":"Đăng nhập";
- document.getElementById("formDesc").textContent=registerMode?"Tạo tài khoản KP GAMING mới.":"Đăng nhập tài khoản KP GAMING của bạn.";
- document.getElementById("submitBtn").textContent=registerMode?"Đăng ký":"Đăng nhập";
- document.getElementById("confirmPassword").style.display=registerMode?"block":"none";
- document.getElementById("switchText").innerHTML=registerMode
- ?'Đã có tài khoản? <a onclick="switchMode()">Đăng nhập</a>'
- :'Chưa có tài khoản? <a onclick="switchMode()">Đăng ký</a>';
- document.getElementById("message").textContent="";
- document.getElementById("password").value="";
- document.getElementById("confirmPassword").value="";
+
+function renderAccount(message="",color="#d52235"){
+ const root=document.getElementById("accountContent");
+ const user=auth.currentUser;
+
+ if(user){
+  root.innerHTML=`
+   <h2>Tài khoản của bạn</h2>
+   <p>Đã đăng nhập thành công.</p>
+   <div class="account-info">Email: ${escapeHTML(user.email||"")}</div>
+   <button class="submit" onclick="logout()">Đăng xuất</button>
+   <div class="message" style="color:green">${escapeHTML(message)}</div>
+  `;
+  return;
+ }
+
+ const isRegister=mode==="register";
+
+ root.innerHTML=`
+  <h2>${isRegister?"Tạo tài khoản":"Đăng nhập"}</h2>
+  <p>${isRegister?"Điền thông tin để tạo tài khoản KP GAMING.":"Đăng nhập tài khoản KP GAMING của bạn."}</p>
+
+  <div class="notice">
+   Tài khoản này dùng email riêng của khách hàng, không phải tài khoản game. Không nhập mật khẩu Roblox tại đây.
+  </div>
+
+  <input id="email" type="email" placeholder="Email của bạn" autocomplete="email">
+  <input id="password" type="password" placeholder="Mật khẩu" autocomplete="${isRegister?"new-password":"current-password"}">
+
+  ${isRegister?'<input id="confirmPassword" type="password" placeholder="Xác nhận mật khẩu" autocomplete="new-password">':""}
+
+  <button class="submit" id="submitBtn" onclick="submitAccount()">${isRegister?"Đăng ký":"Đăng nhập"}</button>
+
+  <div class="message" id="message" style="color:${color}">${escapeHTML(message)}</div>
+
+  <div class="switch">
+   ${isRegister?'Đã có tài khoản? <a onclick="changeMode(\\'login\\')">Đăng nhập</a>':'Chưa có tài khoản? <a onclick="changeMode(\\'register\\')">Đăng ký</a>'}
+  </div>
+ `;
 }
 
-function showMessage(text,color){
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function changeMode(next){
+ mode=next;
+ renderAccount();
+}
+
+function showMessage(message,color="#d52235"){
  const el=document.getElementById("message");
- el.textContent=text;
- el.style.color=color||"#d52235";
+ if(el){
+  el.textContent=message;
+  el.style.color=color;
+ }
 }
 
 async function submitAccount(){
- const email=document.getElementById("email").value.trim().toLowerCase();
- const password=document.getElementById("password").value;
- const confirmPassword=document.getElementById("confirmPassword").value;
- const btn=document.getElementById("submitBtn");
+ const email=(document.getElementById("email")?.value||"").trim().toLowerCase();
+ const password=document.getElementById("password")?.value||"";
+ const confirm=document.getElementById("confirmPassword")?.value||"";
 
  if(!email||!password){
   showMessage("Vui lòng nhập email và mật khẩu.");
   return;
  }
+
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
   showMessage("Email không hợp lệ. Ví dụ: ten@gmail.com");
   return;
  }
+
  if(password.length<6){
   showMessage("Mật khẩu phải có ít nhất 6 ký tự.");
   return;
  }
- if(registerMode&&password!==confirmPassword){
-  showMessage("Hai mật khẩu không trùng khớp.");
-  return;
- }
- if(registerMode&&!confirmPassword){
+
+ if(mode==="register"&&!confirm){
   showMessage("Vui lòng nhập xác nhận mật khẩu.");
   return;
  }
 
+ if(mode==="register"&&password!==confirm){
+  showMessage("Hai mật khẩu không trùng khớp.");
+  return;
+ }
+
+ const btn=document.getElementById("submitBtn");
  btn.disabled=true;
  btn.textContent="Đang xử lý...";
+
  try{
-  if(registerMode){
+  if(mode==="register"){
    await auth.createUserWithEmailAndPassword(email,password);
-   showMessage("Đăng ký thành công!","green");
+   mode="login";
+   renderAccount("Đăng ký thành công! Bạn đã đăng nhập.","green");
   }else{
    await auth.signInWithEmailAndPassword(email,password);
-   showMessage("Đăng nhập thành công!","green");
+   renderAccount("Đăng nhập thành công!","green");
   }
  }catch(error){
   const errors={
    "auth/email-already-in-use":"Email này đã được đăng ký. Hãy đăng nhập.",
-   "auth/invalid-email":"Email không hợp lệ. Hãy kiểm tra lại.",
-   "auth/weak-password":"Mật khẩu phải có ít nhất 6 ký tự.",
+   "auth/invalid-email":"Email không hợp lệ.",
+   "auth/weak-password":"Mật khẩu quá yếu.",
    "auth/user-not-found":"Không tìm thấy tài khoản.",
    "auth/wrong-password":"Mật khẩu không chính xác.",
    "auth/invalid-credential":"Email hoặc mật khẩu không chính xác.",
    "auth/network-request-failed":"Lỗi mạng. Kiểm tra Internet.",
-   "auth/too-many-requests":"Thử quá nhiều lần. Hãy đợi một lúc.",
+   "auth/too-many-requests":"Bạn thử quá nhiều lần. Hãy đợi một lúc.",
    "auth/operation-not-allowed":"Firebase chưa bật Email/Password."
   };
   showMessage(errors[error.code]||("Lỗi Firebase: "+error.code));
- }finally{
   btn.disabled=false;
-  btn.textContent=registerMode?"Đăng ký":"Đăng nhập";
- }
-}
-
-function updateAccount(){
- const user=auth.currentUser;
- const logged=!!user;
- document.getElementById("email").style.display=logged?"none":"block";
- document.getElementById("password").style.display=logged?"none":"block";
- document.getElementById("confirmPassword").style.display=logged||!registerMode?"none":"block";
- document.getElementById("submitBtn").style.display=logged?"none":"block";
- document.getElementById("switchText").style.display=logged?"none":"block";
- document.getElementById("loggedBox").style.display=logged?"block":"none";
- document.getElementById("formTitle").textContent=logged?"Tài khoản của bạn":(registerMode?"Tạo tài khoản":"Đăng nhập");
- if(logged){
-  document.getElementById("userInfo").textContent="Email: "+user.email;
-  document.getElementById("message").textContent="Bạn đã đăng nhập.";
+  btn.textContent=mode==="register"?"Đăng ký":"Đăng nhập";
  }
 }
 
 async function logout(){
  await auth.signOut();
- registerMode=false;
- updateAccount();
- document.getElementById("password").value="";
- document.getElementById("confirmPassword").value="";
- document.getElementById("email").style.display="block";
- document.getElementById("password").style.display="block";
- document.getElementById("submitBtn").style.display="block";
- document.getElementById("switchText").style.display="block";
- document.getElementById("loggedBox").style.display="none";
- document.getElementById("confirmPassword").style.display="none";
- document.getElementById("formTitle").textContent="Đăng nhập";
- document.getElementById("submitBtn").textContent="Đăng nhập";
+ mode="login";
+ renderAccount("Đã đăng xuất.");
 }
 
 auth.onAuthStateChanged(()=>{
- if(document.getElementById("accountModal").classList.contains("show"))updateAccount();
+ if(document.getElementById("accountModal").classList.contains("show")){
+  renderAccount();
+ }
 });
 
 function buyProduct(name){
  if(!auth.currentUser){
   openAccount();
-  showMessage("Hãy đăng nhập trước khi mua hàng.");
   return;
  }
  alert("Bạn đã chọn: "+name+". Vui lòng liên hệ hỗ trợ.");
