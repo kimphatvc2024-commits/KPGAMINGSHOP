@@ -3,262 +3,345 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#e92335">
-<title>KP GAMING SHOP</title>
+<meta name="theme-color" content="#ffffff">
+<title>KPGAMINGSHOP - Shop Game</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f6fa;color:#202331;font-family:Arial,sans-serif}
-header{background:#e92335;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-.logo{font-size:22px;font-weight:900}
-button{border:0;border-radius:10px;padding:13px 17px;font-weight:bold;cursor:pointer}
-.login{background:white;color:#e92335}
-.hero{margin:18px auto;padding:32px 22px;max-width:1100px;border-radius:18px;background:linear-gradient(120deg,#e92335,#ff6570);color:white}
-.hero h1{font-size:30px;margin:0 0 10px}
-.hero p{line-height:1.6}
-.container{max-width:1100px;margin:auto;padding:15px}
-.section-title{font-size:21px;font-weight:900;margin:25px 0 15px}
-.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.category{background:white;padding:18px 8px;text-align:center;border-radius:13px;font-weight:bold}
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.product{background:white;border-radius:14px;overflow:hidden}
-.pic{height:110px;background:#ffe7e9;display:grid;place-items:center;font-size:42px}
-.info{padding:13px}
-.product h3{font-size:15px}
-.price{color:#e92335;font-weight:900;margin-bottom:12px}
-.buy{background:#e92335;color:white;width:100%}
-footer{text-align:center;padding:30px;color:#777}
-.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:15px}
+:root{--red:#dc252b;--bg:#f4f5f7;--card:#fff;--text:#252b36;--muted:#858b96}
+body{margin:0;background:linear-gradient(90deg,#a80e19,#f3f3f3 3%,#f3f3f3 97%,#a80e19);font-family:Arial,sans-serif;color:var(--text);padding-bottom:75px}
+body.dark{--bg:#17171b;--card:#24242b;--text:#f4f4f4;--muted:#aaa;background:#111}
+header{height:74px;background:white;display:flex;align-items:center;gap:9px;padding:8px 12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0001}
+body.dark header{background:#222}
+.logo{font-size:17px;font-weight:1000;color:#dc252b;white-space:nowrap;flex:1}
+.logo small{display:block;font-size:8px;color:#333;letter-spacing:1px}
+.headerbtn{height:48px;min-width:48px;border:1px solid #ddd;background:#fff;border-radius:12px;font-size:23px;color:#343943}
+.userbtn{background:#dc252b;color:white;border:0;border-radius:13px;padding:10px;min-width:0;flex:1;text-align:left;font-weight:bold}
+.userbtn small{display:block;color:#ffe4e4;margin-top:4px}
+.hero{margin:12px auto;background:linear-gradient(110deg,#a70e1a,#ed333b);color:white;padding:23px 18px;border-radius:15px;max-width:900px}
+.hero h1{font-size:27px;margin:10px 0}
+.hero p{font-size:13px;line-height:1.6;color:#ffe7e7}
+.btn{background:#fff;color:#d51e2b;border:0;border-radius:9px;padding:12px 16px;font-weight:bold}
+main{max-width:900px;margin:auto;padding:0 10px}
+.section{background:var(--card);padding:17px 14px;border-radius:15px;margin:12px 0;box-shadow:0 2px 9px #0000000b}
+.heading{text-align:center;font-size:20px;font-weight:900;margin:3px 0 18px}
+.heading:before{content:"★";color:#efa51d;margin-right:12px}
+.heading:after{content:"★";color:#efa51d;margin-left:12px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.category{border:1px solid #eee;border-radius:12px;text-align:center;padding:12px 3px;background:var(--card)}
+.category div{font-size:27px}
+.category p{font-size:11px;margin:8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.product{background:var(--card);border:1px solid #eee;border-radius:13px;padding:10px;box-shadow:0 2px 7px #0000000b}
+.product-img{height:110px;border-radius:10px;background:#fff0f0;display:grid;place-items:center;font-size:42px}
+.product h3{font-size:14px;margin:11px 0 7px}
+.product p{font-size:12px;color:var(--muted)}
+.price{color:#df252d;font-weight:900;font-size:16px;margin:9px 0}
+.buy{width:100%;background:#dc252b;color:white;border:0;padding:11px;border-radius:9px;font-weight:bold}
+.search{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;background:var(--card);color:var(--text);margin-bottom:13px}
+.review{display:flex;gap:12px;background:var(--card);border-radius:17px;padding:16px 13px;margin-bottom:13px;box-shadow:0 2px 9px #00000012;border:1px solid #f1f1f1}
+.avatar{width:52px;height:52px;min-width:52px;border-radius:50%;background:#eff0ff;border:1px solid #dfe1fa;color:#7770dc;display:grid;place-items:center;font-size:23px;font-weight:bold}
+.review-content{min-width:0;flex:1}
+.review-name{font-weight:bold;font-size:16px}
+.stars{color:#efa51b;letter-spacing:1px;font-size:16px;white-space:nowrap}
+.time{display:inline-block;background:#f5f6f8;padding:8px 11px;border-radius:7px;margin:10px 0 5px;font-size:12px;color:#525967}
+.order{font-size:12px;color:#858b96;margin-bottom:10px}
+.review-text{font-size:15px;line-height:1.55}
+.promo{background:linear-gradient(120deg,#fff0e7,#fff);border:1px solid #ffe0c4;border-radius:13px;padding:16px}
+.promo h3{margin:0 0 8px;color:#c82b30}
+.promo p{font-size:13px;line-height:1.5}
+.rank{display:flex;justify-content:space-between;padding:13px;border-bottom:1px solid #eee;font-size:14px}
+.rank strong{color:#dc252b}
+.footer{text-align:center;color:#888;font-size:12px;padding:25px}
+.drawer{display:none;position:fixed;inset:0;background:#0008;z-index:20}
+.drawer.show{display:block}
+.drawerbox{background:white;width:82%;max-width:330px;height:100%;padding:18px;overflow:auto}
+.drawerhead{display:flex;justify-content:space-between;align-items:center;padding-bottom:17px;border-bottom:1px solid #eee}
+.drawerbox button{display:block;width:100%;padding:15px;text-align:left;border:0;border-bottom:1px solid #eee;background:white;color:#333;font-size:15px}
+.close{font-size:23px!important;width:auto!important}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #eee;display:flex;justify-content:space-around;padding:9px 0;z-index:8}
+.bottom button{border:0;background:none;color:#555;font-size:11px}
+.bottom span{display:block;font-size:21px;margin-bottom:4px}
+.float{position:fixed;right:14px;bottom:88px;z-index:10}
+.chat{width:58px;height:58px;border:0;border-radius:50%;background:#2766e9;color:white;font-size:27px;box-shadow:0 5px 15px #2766e955}
+.voucher{position:fixed;left:10px;bottom:93px;background:#ed5c16;color:white;border:0;border-radius:20px;padding:10px 15px;font-weight:bold;box-shadow:0 3px 9px #0003;z-index:9}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:30;align-items:center;justify-content:center;padding:15px}
 .modal.show{display:flex}
-.panel{background:white;border-radius:18px;padding:23px;width:100%;max-width:390px;position:relative}
-.panel h2{margin:0 0 8px}
-.panel p{font-size:13px;color:#777;line-height:1.5}
-.close{position:absolute;right:15px;top:12px;background:#f1f1f1}
-input{display:block;width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;margin:9px 0;font-size:15px;outline:none}
-input:focus{border-color:#e92335}
-.submit{background:#e92335;color:white;width:100%;margin-top:10px}
-.switch{text-align:center;margin-top:16px;font-size:14px}
-.switch a{color:#e92335;font-weight:bold;cursor:pointer}
-.message{font-size:13px;margin-top:12px;line-height:1.5;white-space:pre-wrap}
-.notice{background:#fff3f3;padding:12px;border-radius:10px;color:#a52230;font-size:12px;line-height:1.5;margin:12px 0}
-.account-info{font-size:13px;margin:12px 0;word-break:break-all}
-@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}.categories{grid-template-columns:repeat(6,1fr)}}
+.modalbox{background:var(--card);color:var(--text);padding:20px;border-radius:15px;width:100%;max-width:380px}
+.modalbox input{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:9px}
+.modalbox button{padding:12px;border:0;border-radius:8px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">🔥 KP GAMING</div>
- <button class="login" onclick="openAccount()">Tài khoản</button>
+<div class="logo">KP GAMING<small>GAMING STORE</small></div>
+<button class="headerbtn" onclick="dark()">☾</button>
+<button class="userbtn" onclick="account()">♙ &nbsp; Khách hàng <small>0 đ　⌄</small></button>
+<button class="headerbtn" onclick="menu()">☰</button>
 </header>
 
-<section class="hero">
- <h1>KP GAMING SHOP</h1>
- <p>SHOP GAME UY TÍN<br>Chọn sản phẩm và liên hệ hỗ trợ khi cần.</p>
- <button class="login" onclick="openAccount()">Đăng nhập ngay</button>
+<div class="hero">
+<div style="font-size:12px">✦ CHÀO MỪNG ĐẾN VỚI KP GAMING</div>
+<h1>SHOP GAME ONLINE</h1>
+<p>Mua sắm dễ dàng · Nhiều sản phẩm · Hỗ trợ khách hàng</p>
+<button class="btn" onclick="go('products')">KHÁM PHÁ SHOP →</button>
+</div>
+
+<main>
+<section class="section">
+<div class="heading">Danh mục sản phẩm</div>
+<div class="categories">
+<div class="category" onclick="go('products')"><div>🎮</div><p>Game</p></div>
+<div class="category" onclick="go('products')"><div>👤</div><p>Tài khoản</p></div>
+<div class="category" onclick="go('products')"><div>💎</div><p>Vật phẩm</p></div>
+<div class="category" onclick="go('blind')"><div>🎁</div><p>Túi mù</p></div>
+</div>
 </section>
 
-<main class="container">
- <div class="section-title">🎮 Danh mục</div>
- <div class="categories">
-  <div class="category">🎮 Roblox</div>
-  <div class="category">⚔️ Game</div>
-  <div class="category">🎁 Vật phẩm</div>
- </div>
+<section class="section">
+<div class="heading">🔥 Khuyến mãi nổi bật</div>
+<div class="promo">
+<h3>ƯU ĐÃI TẠI KP GAMING</h3>
+<p>Khám phá các sản phẩm và chương trình ưu đãi mới nhất.</p>
+<button class="buy" onclick="go('products')">XEM NGAY</button>
+</div>
+</section>
 
- <div class="section-title">🔥 Sản phẩm nổi bật</div>
- <div class="products">
-  <div class="product">
-   <div class="pic">🎮</div>
-   <div class="info">
-    <h3>Sản phẩm Roblox</h3>
-    <div class="price">Liên hệ</div>
-    <button class="buy" onclick="buyProduct('Sản phẩm Roblox')">Mua ngay</button>
-   </div>
-  </div>
-  <div class="product">
-   <div class="pic">🎁</div>
-   <div class="info">
-    <h3>Gói quà bí ẩn</h3>
-    <div class="price">Liên hệ</div>
-    <button class="buy" onclick="buyProduct('Gói quà bí ẩn')">Mua ngay</button>
-   </div>
-  </div>
- </div>
+<section class="section" id="products">
+<div class="heading">Sản phẩm tại shop</div>
+<input class="search" id="search" placeholder="⌕ Tìm kiếm sản phẩm..." oninput="render()">
+<div class="grid" id="list"></div>
+</section>
+
+<section class="section" id="blind">
+<div class="heading">🎁 Túi mù game</div>
+<div class="product">
+<div class="product-img">🎁</div>
+<h3>TÚI QUÀ BÍ ẨN</h3>
+<p>Thông tin quà tặng, nội dung và giá được công khai trước khi mua.</p>
+<div class="price">Đang cập nhật</div>
+<button class="buy" onclick="alert('Shop đang cập nhật các gói quà.')">XEM CHI TIẾT</button>
+</div>
+</section>
+
+<section class="section">
+<div class="heading">🏆 Bảng xếp hạng nạp</div>
+<div class="rank"><span>🥇 Chưa có dữ liệu</span><strong>---</strong></div>
+<div class="rank"><span>🥈 Chưa có dữ liệu</span><strong>---</strong></div>
+<div class="rank"><span>🥉 Chưa có dữ liệu</span><strong>---</strong></div>
+</section>
+
+<section class="section" id="reviews">
+<div class="heading">Nhận xét của khách hàng khi sử dụng dịch vụ tại shop</div>
+<div id="reviewsList">
+<div class="review">
+<div class="avatar">K</div>
+<div class="review-content">
+<div class="review-name">KHÁCH HÀNG <span class="stars">★★★★★</span></div>
+<div class="time">Đánh giá mẫu</div>
+<div class="order">Đánh giá từ khách hàng</div>
+<div class="review-text">Đây là nơi hiển thị nhận xét thực tế sau khi khách hàng mua sản phẩm.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="heading">🎟️ Săn Voucher</div>
+<div class="promo">
+<h3>VOUCHER KP GAMING</h3>
+<p>Thông tin mã ưu đãi sẽ được cập nhật tại đây.</p>
+<button class="buy" onclick="alert('Voucher đang được cập nhật.')">XEM VOUCHER</button>
+</div>
+</section>
+
+<section class="section">
+<div class="heading">💬 Hỗ trợ khách hàng</div>
+<p style="text-align:center;font-size:14px">Cần hỗ trợ? Liên hệ shop để được tư vấn.</p>
+<button class="buy" onclick="alert('Shop chưa cài liên kết hỗ trợ.')">LIÊN HỆ SHOP</button>
+</section>
 </main>
 
-<footer>© 2026 KP GAMING SHOP</footer>
+<div class="footer">KP GAMING SHOP<br>© 2026 KPGAMINGSHOP</div>
+
+<div class="float"><button class="chat" onclick="alert('Liên kết chat sẽ được cài sau.')">●</button></div>
+<button class="voucher" onclick="go('reviews')">⚡ Săn Voucher</button>
+
+<div class="bottom">
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>⌂</span>Trang chủ</button>
+<button onclick="go('products')"><span>▦</span>Sản phẩm</button>
+<button onclick="go('blind')"><span>🎁</span>Túi mù</button>
+<button onclick="account()"><span>♙</span>Tài khoản</button>
+</div>
+
+<div class="drawer" id="drawer" onclick="if(event.target===this)menu()">
+<div class="drawerbox">
+<div class="drawerhead">
+<div class="logo">KP GAMING</div>
+<button class="close" onclick="menu()">✕</button>
+</div>
+<button onclick="go('products')">🏠 Trang chủ</button>
+<button onclick="go('products')">🎮 Danh mục game</button>
+<button onclick="go('blind')">🎁 Túi mù</button>
+<button onclick="go('products')">🛒 Sản phẩm</button>
+<button onclick="alert('Chức năng cần kết nối hệ thống đơn hàng.')">📜 Lịch sử mua hàng</button>
+<button onclick="go('reviews')">⭐ Đánh giá shop</button>
+<button onclick="alert('Voucher đang cập nhật.')">🎟️ Voucher</button>
+<button onclick="account()">♙ Tài khoản</button>
+<button onclick="alert('Liên kết hỗ trợ đang cập nhật.')">💬 Hỗ trợ khách hàng</button>
+</div>
+</div>
 
 <div class="modal" id="accountModal">
- <div class="panel">
-  <button class="close" onclick="closeAccount()">✕</button>
-  <div id="accountContent"></div>
- </div>
+<div class="modalbox">
+<div style="display:flex;justify-content:space-between">
+<h3>Tài khoản khách hàng</h3>
+<button onclick="account()" style="background:#eee">✕</button>
+</div>
+
+<div id="loginPanel">
+<input placeholder="Tên đăng nhập">
+<input placeholder="Mật khẩu" type="password">
+<button class="buy" onclick="alert('Đăng nhập sẽ hoạt động sau khi kết nối cơ sở dữ liệu.')">ĐĂNG NHẬP</button>
+<p style="font-size:13px;text-align:center">
+Chưa có tài khoản?
+<a href="#" onclick="showRegister();return false" style="color:#dc252b">Đăng ký ngay</a>
+</p>
+</div>
+
+<div id="registerPanel" style="display:none">
+<input id="regEmail" type="email" placeholder="Email của bạn">
+<input id="regPassword" type="password" placeholder="Mật khẩu">
+<input id="regConfirm" type="password" placeholder="Xác nhận mật khẩu">
+<p id="regMessage" style="font-size:13px;color:#dc252b"></p>
+<button class="buy" id="registerBtn" onclick="registerAccount()">ĐĂNG KÝ</button>
+<p style="font-size:13px;text-align:center">
+Đã có tài khoản?
+<a href="#" onclick="showLogin();return false" style="color:#dc252b">Đăng nhập</a>
+</p>
+</div>
+</div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
 <script>
-const firebaseConfig={
- apiKey:"AIzaSyCTzbjoVxIAx1Li4vR_oe-xMxzQeWCEr27I",
- authDomain:"kpgamingshop-555.firebaseapp.com",
- projectId:"kpgamingshop-555",
- storageBucket:"kpgamingshop-555.firebasestorage.app",
- messagingSenderId:"746489959126",
- appId:"1:746489959126:web:66af09e19c9647a5572f77",
- measurementId:"G-CXFCHWBBL2"
+let products=[
+{name:"Sản phẩm mẫu 01",price:20000,icon:"🎮"},
+{name:"Tài khoản game mẫu",price:50000,icon:"👤"},
+{name:"Vật phẩm game mẫu",price:15000,icon:"💎"},
+{name:"Gói quà game mẫu",price:30000,icon:"🎁"}
+];
+
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let data=products.filter(p=>p.name.toLowerCase().includes(q));
+document.getElementById("list").innerHTML=data.map(p=>`
+<div class="product">
+<div class="product-img">${p.icon}</div>
+<h3>${p.name}</h3>
+<div class="price">${p.price.toLocaleString("vi-VN")}đ</div>
+<button class="buy" onclick="alert('Chức năng mua hàng sẽ được kết nối sau.')">XEM SẢN PHẨM</button>
+</div>`).join("")||"<p>Không tìm thấy sản phẩm.</p>";
+}
+
+function go(id){
+document.getElementById("drawer").classList.remove("show");
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function menu(){document.getElementById("drawer").classList.toggle("show")}
+function account(){document.getElementById("accountModal").classList.toggle("show")}
+function dark(){document.body.classList.toggle("dark")}
+
+/* Firebase Authentication */
+const firebaseConfig = {
+  apiKey: "AIzaSyCTzbjoVxIAx1Li4vR_oe-xMxzQeWCEr27",
+  authDomain: "kpgamingshop-555.firebaseapp.com",
+  projectId: "kpgamingshop-555",
+  storageBucket: "kpgamingshop-555.firebasestorage.app",
+  messagingSenderId: "746489959126",
+  appId: "1:746489959126:web:66af09e19c9647a5572f77",
+  measurementId: "G-CXFCHWBBL2"
 };
 
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth();
-let mode="login";
-
-function openAccount(){
- document.getElementById("accountModal").classList.add("show");
- renderAccount();
-}
-function closeAccount(){
- document.getElementById("accountModal").classList.remove("show");
+if(!firebase.apps.length){
+  firebase.initializeApp(firebaseConfig);
 }
 
-function renderAccount(message="",color="#d52235"){
- const root=document.getElementById("accountContent");
- const user=auth.currentUser;
+const auth = firebase.auth();
 
- if(user){
-  root.innerHTML=`
-   <h2>Tài khoản của bạn</h2>
-   <p>Đã đăng nhập thành công.</p>
-   <div class="account-info">Email: ${escapeHTML(user.email||"")}</div>
-   <button class="submit" onclick="logout()">Đăng xuất</button>
-   <div class="message" style="color:green">${escapeHTML(message)}</div>
-  `;
-  return;
- }
-
- const isRegister=mode==="register";
-
- root.innerHTML=`
-  <h2>${isRegister?"Tạo tài khoản":"Đăng nhập"}</h2>
-  <p>${isRegister?"Điền thông tin để tạo tài khoản KP GAMING.":"Đăng nhập tài khoản KP GAMING của bạn."}</p>
-
-  <div class="notice">
-   Tài khoản này dùng email riêng của khách hàng, không phải tài khoản game. Không nhập mật khẩu Roblox tại đây.
-  </div>
-
-  <input id="email" type="email" placeholder="Email của bạn" autocomplete="email">
-  <input id="password" type="password" placeholder="Mật khẩu" autocomplete="${isRegister?"new-password":"current-password"}">
-
-  ${isRegister?'<input id="confirmPassword" type="password" placeholder="Xác nhận mật khẩu" autocomplete="new-password">':""}
-
-  <button class="submit" id="submitBtn" onclick="submitAccount()">${isRegister?"Đăng ký":"Đăng nhập"}</button>
-
-  <div class="message" id="message" style="color:${color}">${escapeHTML(message)}</div>
-
-  <div class="switch">
-   ${isRegister?'Đã có tài khoản? <a onclick="changeMode(\\'login\\')">Đăng nhập</a>':'Chưa có tài khoản? <a onclick="changeMode(\\'register\\')">Đăng ký</a>'}
-  </div>
- `;
+function showRegister(){
+  document.getElementById("loginPanel").style.display="none";
+  document.getElementById("registerPanel").style.display="block";
+  document.getElementById("regMessage").innerText="";
 }
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
+function showLogin(){
+  document.getElementById("registerPanel").style.display="none";
+  document.getElementById("loginPanel").style.display="block";
 }
 
-function changeMode(next){
- mode=next;
- renderAccount();
-}
+function registerAccount(){
+  const email=document.getElementById("regEmail").value.trim();
+  const password=document.getElementById("regPassword").value;
+  const confirm=document.getElementById("regConfirm").value;
+  const message=document.getElementById("regMessage");
+  const button=document.getElementById("registerBtn");
 
-function showMessage(message,color="#d52235"){
- const el=document.getElementById("message");
- if(el){
-  el.textContent=message;
-  el.style.color=color;
- }
-}
+  message.style.color="#dc252b";
 
-async function submitAccount(){
- const email=(document.getElementById("email")?.value||"").trim().toLowerCase();
- const password=document.getElementById("password")?.value||"";
- const confirm=document.getElementById("confirmPassword")?.value||"";
-
- if(!email||!password){
-  showMessage("Vui lòng nhập email và mật khẩu.");
-  return;
- }
-
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-  showMessage("Email không hợp lệ. Ví dụ: ten@gmail.com");
-  return;
- }
-
- if(password.length<6){
-  showMessage("Mật khẩu phải có ít nhất 6 ký tự.");
-  return;
- }
-
- if(mode==="register"&&!confirm){
-  showMessage("Vui lòng nhập xác nhận mật khẩu.");
-  return;
- }
-
- if(mode==="register"&&password!==confirm){
-  showMessage("Hai mật khẩu không trùng khớp.");
-  return;
- }
-
- const btn=document.getElementById("submitBtn");
- btn.disabled=true;
- btn.textContent="Đang xử lý...";
-
- try{
-  if(mode==="register"){
-   await auth.createUserWithEmailAndPassword(email,password);
-   mode="login";
-   renderAccount("Đăng ký thành công! Bạn đã đăng nhập.","green");
-  }else{
-   await auth.signInWithEmailAndPassword(email,password);
-   renderAccount("Đăng nhập thành công!","green");
+  if(!email || !password || !confirm){
+    message.innerText="Vui lòng nhập đầy đủ thông tin.";
+    return;
   }
- }catch(error){
-  const errors={
-   "auth/email-already-in-use":"Email này đã được đăng ký. Hãy đăng nhập.",
-   "auth/invalid-email":"Email không hợp lệ.",
-   "auth/weak-password":"Mật khẩu quá yếu.",
-   "auth/user-not-found":"Không tìm thấy tài khoản.",
-   "auth/wrong-password":"Mật khẩu không chính xác.",
-   "auth/invalid-credential":"Email hoặc mật khẩu không chính xác.",
-   "auth/network-request-failed":"Lỗi mạng. Kiểm tra Internet.",
-   "auth/too-many-requests":"Bạn thử quá nhiều lần. Hãy đợi một lúc.",
-   "auth/operation-not-allowed":"Firebase chưa bật Email/Password."
-  };
-  showMessage(errors[error.code]||("Lỗi Firebase: "+error.code));
-  btn.disabled=false;
-  btn.textContent=mode==="register"?"Đăng ký":"Đăng nhập";
- }
+
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    message.innerText="Email không hợp lệ.";
+    return;
+  }
+
+  if(password.length<6){
+    message.innerText="Mật khẩu phải có ít nhất 6 ký tự.";
+    return;
+  }
+
+  if(password!==confirm){
+    message.innerText="Mật khẩu xác nhận không khớp.";
+    return;
+  }
+
+  button.disabled=true;
+  button.innerText="ĐANG ĐĂNG KÝ...";
+
+  auth.createUserWithEmailAndPassword(email,password)
+    .then(function(){
+      message.style.color="green";
+      message.innerText="Đăng ký tài khoản thành công!";
+      document.getElementById("regPassword").value="";
+      document.getElementById("regConfirm").value="";
+    })
+    .catch(function(error){
+      message.style.color="#dc252b";
+      const errors={
+        "auth/email-already-in-use":"Email này đã được đăng ký.",
+        "auth/invalid-email":"Email không hợp lệ.",
+        "auth/weak-password":"Mật khẩu quá yếu.",
+        "auth/operation-not-allowed":"Firebase chưa bật đăng nhập Email/Mật khẩu.",
+        "auth/network-request-failed":"Lỗi kết nối mạng.",
+        "auth/too-many-requests":"Thử lại sau một lúc."
+      };
+      message.innerText=errors[error.code] || "Đăng ký thất bại: "+error.message;
+    })
+    .finally(function(){
+      button.disabled=false;
+      button.innerText="ĐĂNG KÝ";
+    });
 }
 
-async function logout(){
- await auth.signOut();
- mode="login";
- renderAccount("Đã đăng xuất.");
-}
-
-auth.onAuthStateChanged(()=>{
- if(document.getElementById("accountModal").classList.contains("show")){
-  renderAccount();
- }
-});
-
-function buyProduct(name){
- if(!auth.currentUser){
-  openAccount();
-  return;
- }
- alert("Bạn đã chọn: "+name+". Vui lòng liên hệ hỗ trợ.");
-}
+render();
 </script>
 </body>
 </html>
