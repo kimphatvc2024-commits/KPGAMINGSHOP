@@ -1,1 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b0d">
+<title>KPGAMINGSHOP</title>
+<style>
+:root{--bg:#0c0a0d;--panel:#171318;--red:#f04450;--muted:#a69ba3;--line:#30252c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;padding-bottom:75px}
+button{cursor:pointer;font-weight:bold}
+header{height:65px;background:#130f13;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:5}
+.logo{font-weight:900;font-size:20px;letter-spacing:1px}
+.logo span{color:var(--red)}
+.iconbtn{background:#251b22;color:white;border:1px solid #49303a;border-radius:10px;padding:10px 13px;font-size:20px}
+.account{background:var(--red);color:white;border:0;border-radius:9px;padding:11px}
+.hero{margin:15px;border-radius:19px;padding:25px 20px;min-height:225px;background:radial-gradient(circle at 90% 15%,#72222e,transparent 45%),linear-gradient(130deg,#35131d,#171016 70%);border:1px solid #71313c;position:relative;overflow:hidden}
+.hero:after{content:"KP";position:absolute;right:-5px;bottom:-35px;font-size:130px;font-weight:900;color:#ffffff09}
+.tag{background:#4b2029;color:#ff9ba1;padding:7px 11px;border-radius:30px;font-size:11px;font-weight:bold}
+.hero h1{font-size:31px;line-height:1.15;margin:20px 0 10px;position:relative;z-index:1}
+.hero p{color:#c9b9c0;font-size:13px;line-height:1.6}
+.primary{background:linear-gradient(100deg,#ef3949,#a91d31);border:0;border-radius:10px;color:white;padding:13px 18px;box-shadow:0 5px 20px #e52b3b33}
+.section{padding:12px 15px 5px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin:10px 0 15px}
+.heading h2{font-size:19px;margin:0}
+.heading small{color:#e95a67}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.category{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px 4px;text-align:center}
+.category .emoji{font-size:26px}
+.category p{font-size:11px;color:#ddd;margin:9px 0 0}
+.search{width:100%;padding:14px;border-radius:11px;background:#19141a;color:white;border:1px solid var(--line);outline:none;margin:5px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;overflow:hidden}
+.product-img{height:115px;background:linear-gradient(140deg,#3a202b,#19151c);border-radius:10px;display:grid;place-items:center;font-size:43px}
+.card h3{font-size:14px;margin:12px 0 7px}
+.card p{font-size:11px;color:var(--muted);margin:0 0 10px}
+.price{color:#ff6874;font-size:15px;font-weight:900;margin-bottom:12px}
+.card button{width:100%;padding:11px;background:#302029;border:1px solid #60303d;color:#ff8c96;border-radius:9px}
+.promo{background:linear-gradient(120deg,#32131d,#1a1219);border:1px solid #63303d;padding:17px;border-radius:15px}
+.promo h3{margin:0 0 8px}
+.promo p{font-size:12px;color:#c5b5bd;line-height:1.5}
+.review{background:var(--panel);padding:15px;border:1px solid var(--line);border-radius:13px;margin-bottom:10px}
+.stars{color:#ffc45d;letter-spacing:3px}
+.review p{font-size:13px;color:#d3c9ce}
+.drawer{position:fixed;inset:0;z-index:20;display:none;background:#000a}
+.drawer.open{display:block}
+.drawerbox{width:80%;max-width:310px;height:100%;background:#171118;padding:20px;box-shadow:10px 0 40px #000}
+.drawerhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.drawerbox button{display:block;width:100%;text-align:left;margin:8px 0;background:#241b24;color:white;border:1px solid #392832;padding:14px;border-radius:10px}
+.close{width:auto!important;display:inline-block!important}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#171118;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 0;z-index:4}
+.bottom button{background:none;border:0;color:#d5cbd0;font-size:11px}
+.bottom span{display:block;font-size:20px;margin-bottom:4px}
+footer{text-align:center;color:#827780;font-size:11px;padding:30px 15px}
+.modal{display:none;position:fixed;inset:0;background:#000c;z-index:30;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.modalbox{width:100%;max-width:380px;background:#1b151c;border:1px solid #55303b;border-radius:16px;padding:20px}
+.modalbox input,.modalbox select{width:100%;padding:13px;margin:7px 0;background:#100d11;border:1px solid #49303c;border-radius:9px;color:white}
+.modalbox button{padding:12px;border-radius:9px;border:0}
+@media(min-width:700px){.hero,.section{max-width:900px;margin:20px auto}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<button class="iconbtn" onclick="toggleMenu()">☰</button>
+<div class="logo">KP<span>GAMING</span></div>
+<button class="account" onclick="showAccount()">♙ Tài khoản</button>
+</header>
+
+<div class="hero">
+<span class="tag">✦ GAMING STORE</span>
+<h1>WELCOME TO<br>KP GAMING SHOP</h1>
+<p>Khám phá thế giới game và những sản phẩm yêu thích của bạn.</p>
+<button class="primary" onclick="go('products')">KHÁM PHÁ SHOP →</button>
+</div>
+
+<section class="section">
+<div class="heading"><h2>Danh mục nổi bật</h2><small>KHÁM PHÁ →</small></div>
+<div class="categories">
+<div class="category" onclick="go('products')"><div class="emoji">🎮</div><p>Game</p></div>
+<div class="category" onclick="go('products')"><div class="emoji">👤</div><p>Tài khoản</p></div>
+<div class="category" onclick="go('products')"><div class="emoji">💎</div><p>Vật phẩm</p></div>
+<div class="category" onclick="go('blind')"><div class="emoji">🎁</div><p>Túi mù</p></div>
+</div>
+</section>
+
+<section class="section">
+<div class="promo">
+<h3>🔥 KHU VỰC ƯU ĐÃI</h3>
+<p>Khám phá các chương trình và sản phẩm nổi bật tại KP GAMINGSHOP.</p>
+<button class="primary" onclick="go('products')">Xem sản phẩm</button>
+</div>
+</section>
+
+<section class="section" id="products">
+<div class="heading"><h2>🛒 Sản phẩm mới</h2><small>TẤT CẢ</small></div>
+<input class="search" id="search" placeholder="⌕ Tìm kiếm sản phẩm..." oninput="render()">
+<div class="grid" id="productList"></div>
+</section>
+
+<section class="section" id="blind">
+<div class="heading"><h2>🎁 Túi mù game</h2><small>QUÀ TẶNG</small></div>
+<div class="card">
+<div class="product-img">🎁</div>
+<h3>TÚI QUÀ BÍ ẨN</h3>
+<p>Xem trước danh sách quà và nội dung gói trước khi đặt.</p>
+<div class="price">Xem các gói quà</div>
+<button onclick="alert('Shop sẽ cập nhật danh sách gói quà tại đây.')">Khám phá túi quà</button>
+</div>
+</section>
+
+<section class="section" id="reviews">
+<div class="heading"><h2>⭐ Khách hàng đánh giá</h2></div>
+<div class="review">
+<div class="stars">★★★★★</div>
+<p>Đánh giá thực tế từ khách hàng sẽ được hiển thị tại đây.</p>
+<small style="color:#8e8189">KP GAMING SHOP</small>
+</div>
+</section>
+
+<section class="section">
+<div class="heading"><h2>🎟️ Mã ưu đãi</h2></div>
+<div class="promo">
+<h3>VOUCHER SHOP</h3>
+<p>Kiểm tra mã giảm giá và điều kiện áp dụng.</p>
+<button class="primary" onclick="alert('Voucher sẽ được cập nhật.')">Xem voucher</button>
+</div>
+</section>
+
+<section class="section">
+<div class="promo">
+<h3>💬 CẦN HỖ TRỢ?</h3>
+<p>Liên hệ bộ phận hỗ trợ khách hàng của shop.</p>
+<button class="primary" onclick="alert('Shop chưa cài liên kết hỗ trợ.')">CHAT NGAY</button>
+</div>
+</section>
+
+<footer>
+<div class="logo">KP<span>GAMING</span></div>
+<p>© 2026 KPGAMINGSHOP</p>
+<p>Gaming Store · All rights reserved</p>
+</footer>
+
+<div class="bottom">
+<button onclick="scrollTo(0,0)"><span>⌂</span>Trang chủ</button>
+<button onclick="go('products')"><span>▦</span>Sản phẩm</button>
+<button onclick="go('blind')"><span>🎁</span>Túi mù</button>
+<button onclick="showAccount()"><span>♙</span>Tài khoản</button>
+</div>
+
+<div class="drawer" id="drawer" onclick="if(event.target===this)toggleMenu()">
+<div class="drawerbox">
+<div class="drawerhead">
+<div class="logo">KP<span>GAMING</span></div>
+<button class="close" onclick="toggleMenu()">✕</button>
+</div>
+<button onclick="go('products')">🏠 Trang chủ / Sản phẩm</button>
+<button onclick="go('blind')">🎁 Túi mù</button>
+<button onclick="go('reviews')">⭐ Đánh giá khách hàng</button>
+<button onclick="showAccount()">♙ Tài khoản</button>
+<button onclick="alert('Lịch sử đơn hàng cần kết nối máy chủ.')">📜 Lịch sử mua hàng</button>
+<button onclick="alert('Voucher shop')">🎟️ Voucher</button>
+<button onclick="alert('Shop chưa cài liên kết hỗ trợ.')">💬 Hỗ trợ</button>
+</div>
+</div>
+
+<div class="modal" id="accountModal">
+<div class="modalbox">
+<div class="heading"><h2>Tài khoản</h2><button onclick="closeAccount()" style="background:#30232d;color:white">✕</button></div>
+<p style="color:#aaa;font-size:13px">Đăng nhập và đăng ký sẽ được kích hoạt khi kết nối hệ thống tài khoản.</p>
+<input placeholder="Tên đăng nhập">
+<input placeholder="Mật khẩu" type="password">
+<button class="primary" style="width:100%" onclick="alert('Chức năng đang chờ kết nối Supabase.')">Đăng nhập</button>
+</div>
+</div>
+
+<script>
+let products=[
+{name:"Sản phẩm game mẫu 01",price:20000,icon:"🎮"},
+{name:"Tài khoản game mẫu",price:50000,icon:"👤"},
+{name:"Vật phẩm game mẫu",price:15000,icon:"💎"},
+{name:"Gói sản phẩm mẫu",price:30000,icon:"🔥"}
+];
+
+function render(){
+let q=document.getElementById("search").value.toLowerCase();
+let items=products.filter(p=>p.name.toLowerCase().includes(q));
+document.getElementById("productList").innerHTML=items.map(p=>`
+<div class="card">
+<div class="product-img">${p.icon}</div>
+<h3>${p.name}</h3>
+<div class="price">${Number(p.price).toLocaleString("vi-VN")}đ</div>
+<button onclick="alert('Sản phẩm: ${p.name}. Chức năng đặt hàng sẽ được kết nối sau.')">Xem chi tiết</button>
+</div>`).join("")||"<p>Không tìm thấy sản phẩm.</p>";
+}
+function go(id){
+toggleMenu(false);
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+function toggleMenu(force){
+let d=document.getElementById("drawer");
+d.classList.toggle("open",force===undefined?!d.classList.contains("open"):force);
+}
+function showAccount(){document.getElementById("accountModal").classList.add("show")}
+function closeAccount(){document.getElementById("accountModal").classList.remove("show")}
+render();
+</script>
+</body>
+</html>
 
