@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>KPGAMINGSHOP - Shop Game</title>
+
 <style>
 *{box-sizing:border-box}
 :root{--red:#dc252b;--bg:#f4f5f7;--card:#fff;--text:#252b36;--muted:#858b96}
@@ -72,6 +73,7 @@ main{max-width:900px;margin:auto;padding:0 10px}
 @media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -89,6 +91,7 @@ main{max-width:900px;margin:auto;padding:0 10px}
 </div>
 
 <main>
+
 <section class="section">
 <div class="heading">Danh mục sản phẩm</div>
 <div class="categories">
@@ -161,6 +164,7 @@ main{max-width:900px;margin:auto;padding:0 10px}
 <p style="text-align:center;font-size:14px">Cần hỗ trợ? Liên hệ shop để được tư vấn.</p>
 <button class="buy" onclick="alert('Shop chưa cài liên kết hỗ trợ.')">LIÊN HỆ SHOP</button>
 </section>
+
 </main>
 
 <div class="footer">KP GAMING SHOP<br>© 2026 KPGAMINGSHOP</div>
@@ -228,93 +232,101 @@ Chưa có tài khoản?
 <p id="loggedEmail" style="word-break:break-word"></p>
 <button class="buy" onclick="logoutAccount()">ĐĂNG XUẤT</button>
 </div>
+
 </div>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script type="module">
+import { Client, Account, ID } from "https://cdn.jsdelivr.net/npm/appwrite@17.0.0/+esm";
 
-<script>
-let products=[
-{name:"Sản phẩm mẫu 01",price:20000,icon:"🎮"},
-{name:"Tài khoản game mẫu",price:50000,icon:"👤"},
-{name:"Vật phẩm game mẫu",price:15000,icon:"💎"},
-{name:"Gói quà game mẫu",price:30000,icon:"🎁"}
+/* APPWRITE CONNECTION */
+const client = new Client()
+  .setEndpoint("https://sgp.cloud.appwrite.io/v1")
+  .setProject("6b312777000c6a74e4f9");
+
+const auth = new Account(client);
+let currentUser = null;
+
+const $ = id => document.getElementById(id);
+
+/* PRODUCTS */
+let products = [
+  {name:"Sản phẩm mẫu 01",price:20000,icon:"🎮"},
+  {name:"Tài khoản game mẫu",price:50000,icon:"👤"},
+  {name:"Vật phẩm game mẫu",price:15000,icon:"💎"},
+  {name:"Gói quà game mẫu",price:30000,icon:"🎁"}
 ];
 
 function render(){
-let q=document.getElementById("search").value.toLowerCase();
-let data=products.filter(p=>p.name.toLowerCase().includes(q));
-document.getElementById("list").innerHTML=data.map(p=>`
-<div class="product">
-<div class="product-img">${p.icon}</div>
-<h3>${p.name}</h3>
-<div class="price">${p.price.toLocaleString("vi-VN")}đ</div>
-<button class="buy" onclick="alert('Chức năng mua hàng sẽ được kết nối sau.')">XEM SẢN PHẨM</button>
-</div>`).join("")||"<p>Không tìm thấy sản phẩm.</p>";
+  let q=$("search").value.toLowerCase();
+  let data=products.filter(p=>p.name.toLowerCase().includes(q));
+
+  $("list").innerHTML=data.map(p=>`
+    <div class="product">
+      <div class="product-img">${p.icon}</div>
+      <h3>${p.name}</h3>
+      <div class="price">${p.price.toLocaleString("vi-VN")}đ</div>
+      <button class="buy" onclick="alert('Chức năng mua hàng sẽ được kết nối sau.')">XEM SẢN PHẨM</button>
+    </div>
+  `).join("") || "<p>Không tìm thấy sản phẩm.</p>";
 }
 
 function go(id){
-document.getElementById("drawer").classList.remove("show");
-document.getElementById(id).scrollIntoView({behavior:"smooth"});
+  $("drawer").classList.remove("show");
+  $(id).scrollIntoView({behavior:"smooth"});
 }
 
-function menu(){document.getElementById("drawer").classList.toggle("show")}
+function menu(){
+  $("drawer").classList.toggle("show");
+}
 
+function dark(){
+  document.body.classList.toggle("dark");
+}
+
+/* ACCOUNT MODAL */
 function account(){
-document.getElementById("accountModal").classList.toggle("show");
-if(document.getElementById("accountModal").classList.contains("show")){
-  if(auth.currentUser) showLoggedPanel(auth.currentUser);
-  else showLogin();
+  $("accountModal").classList.toggle("show");
+
+  if($("accountModal").classList.contains("show")){
+    if(currentUser) showLoggedPanel(currentUser);
+    else showLogin();
+  }
 }
-}
-
-function dark(){document.body.classList.toggle("dark")}
-
-/* FIREBASE */
-const firebaseConfig = {
-  apiKey: "AIzaSyCTzbjoVxIAx1Li4vR_oe-xMxzQeWCEr27I",
-  authDomain: "kpgamingshop-555.firebaseapp.com",
-  projectId: "kpgamingshop-555",
-  storageBucket: "kpgamingshop-555.firebasestorage.app",
-  messagingSenderId: "746489959126",
-  appId: "1:746489959126:web:66af09e19c9647a5572f77",
-  measurementId: "G-CXFCHWBBL2"
-};
-
-if(!firebase.apps.length){
-  firebase.initializeApp(firebaseConfig);
-}
-
-const auth=firebase.auth();
 
 function showRegister(){
-  document.getElementById("loginPanel").style.display="none";
-  document.getElementById("loggedPanel").style.display="none";
-  document.getElementById("registerPanel").style.display="block";
-  document.getElementById("regMessage").innerText="";
+  $("loginPanel").style.display="none";
+  $("loggedPanel").style.display="none";
+  $("registerPanel").style.display="block";
+  $("regMessage").innerText="";
 }
 
 function showLogin(){
-  document.getElementById("registerPanel").style.display="none";
-  document.getElementById("loggedPanel").style.display="none";
-  document.getElementById("loginPanel").style.display="block";
-  document.getElementById("loginMessage").innerText="";
+  $("registerPanel").style.display="none";
+  $("loggedPanel").style.display="none";
+  $("loginPanel").style.display="block";
+  $("loginMessage").innerText="";
 }
 
 function showLoggedPanel(user){
-  document.getElementById("loginPanel").style.display="none";
-  document.getElementById("registerPanel").style.display="none";
-  document.getElementById("loggedPanel").style.display="block";
-  document.getElementById("loggedEmail").innerText=user.email || "";
+  $("loginPanel").style.display="none";
+  $("registerPanel").style.display="none";
+  $("loggedPanel").style.display="block";
+  $("loggedEmail").innerText=user.email || "";
 }
 
-function registerAccount(){
-  const email=document.getElementById("regEmail").value.trim();
-  const password=document.getElementById("regPassword").value;
-  const confirm=document.getElementById("regConfirm").value;
-  const message=document.getElementById("regMessage");
-  const button=document.getElementById("registerBtn");
+function updateAccountUI(user){
+  $("accountName").innerText="Tài khoản";
+  $("accountSub").innerText=user.email || "";
+}
+
+/* REGISTER */
+async function registerAccount(){
+  const email=$("regEmail").value.trim();
+  const password=$("regPassword").value;
+  const confirm=$("regConfirm").value;
+  const message=$("regMessage");
+  const button=$("registerBtn");
 
   message.style.color="#dc252b";
 
@@ -328,8 +340,8 @@ function registerAccount(){
     return;
   }
 
-  if(password.length<6){
-    message.innerText="Mật khẩu phải có ít nhất 6 ký tự.";
+  if(password.length<8){
+    message.innerText="Mật khẩu phải có ít nhất 8 ký tự.";
     return;
   }
 
@@ -341,35 +353,43 @@ function registerAccount(){
   button.disabled=true;
   button.innerText="ĐANG ĐĂNG KÝ...";
 
-  auth.createUserWithEmailAndPassword(email,password)
-    .then(function(result){
-      message.style.color="green";
-      message.innerText="Đăng ký thành công!";
-      showLoggedPanel(result.user);
-    })
-    .catch(function(error){
-      const errors={
-        "auth/email-already-in-use":"Email này đã được đăng ký.",
-        "auth/invalid-email":"Email không hợp lệ.",
-        "auth/weak-password":"Mật khẩu quá yếu.",
-        "auth/operation-not-allowed":"Firebase chưa bật đăng nhập Email/Mật khẩu.",
-        "auth/network-request-failed":"Lỗi kết nối mạng.",
-        "auth/too-many-requests":"Thử lại sau một lúc.",
-        "auth/api-key-not-valid":"API Key Firebase không hợp lệ hoặc đang bị giới hạn."
-      };
-      message.innerText=errors[error.code] || "Đăng ký thất bại: "+error.message;
-    })
-    .finally(function(){
-      button.disabled=false;
-      button.innerText="ĐĂNG KÝ";
-    });
+  try{
+    await auth.create(
+      ID.unique(),
+      email,
+      password
+    );
+
+    await auth.createEmailPasswordSession(email,password);
+
+    currentUser=await auth.get();
+
+    message.style.color="green";
+    message.innerText="Đăng ký thành công!";
+
+    showLoggedPanel(currentUser);
+    updateAccountUI(currentUser);
+
+  }catch(error){
+    if(error.code===409){
+      message.innerText="Email này đã được đăng ký.";
+    }else if(error.code===400){
+      message.innerText="Thông tin không hợp lệ. Kiểm tra lại mật khẩu.";
+    }else{
+      message.innerText="Đăng ký thất bại: "+error.message;
+    }
+  }finally{
+    button.disabled=false;
+    button.innerText="ĐĂNG KÝ";
+  }
 }
 
-function loginAccount(){
-  const email=document.getElementById("loginEmail").value.trim();
-  const password=document.getElementById("loginPassword").value;
-  const message=document.getElementById("loginMessage");
-  const button=document.getElementById("loginBtn");
+/* LOGIN */
+async function loginAccount(){
+  const email=$("loginEmail").value.trim();
+  const password=$("loginPassword").value;
+  const message=$("loginMessage");
+  const button=$("loginBtn");
 
   message.style.color="#dc252b";
 
@@ -381,56 +401,73 @@ function loginAccount(){
   button.disabled=true;
   button.innerText="ĐANG ĐĂNG NHẬP...";
 
-  auth.signInWithEmailAndPassword(email,password)
-    .then(function(result){
-      showLoggedPanel(result.user);
-    })
-    .catch(function(error){
-      const errors={
-        "auth/user-not-found":"Tài khoản không tồn tại.",
-        "auth/wrong-password":"Mật khẩu không đúng.",
-        "auth/invalid-credential":"Email hoặc mật khẩu không đúng.",
-        "auth/invalid-email":"Email không hợp lệ.",
-        "auth/user-disabled":"Tài khoản đã bị vô hiệu hóa.",
-        "auth/too-many-requests":"Thử lại sau một lúc.",
-        "auth/network-request-failed":"Lỗi kết nối mạng.",
-        "auth/api-key-not-valid":"API Key Firebase không hợp lệ hoặc đang bị giới hạn."
-      };
-      message.innerText=errors[error.code] || "Đăng nhập thất bại: "+error.message;
-    })
-    .finally(function(){
-      button.disabled=false;
-      button.innerText="ĐĂNG NHẬP";
-    });
-}
+  try{
+    await auth.createEmailPasswordSession(email,password);
 
-function logoutAccount(){
-  auth.signOut()
-    .then(function(){
-      showLogin();
-      document.getElementById("loginPassword").value="";
-      document.getElementById("accountName").innerText="Khách hàng";
-      document.getElementById("accountSub").innerText="0 đ　⌄";
-    })
-    .catch(function(error){
-      alert("Đăng xuất thất bại: "+error.message);
-    });
-}
+    currentUser=await auth.get();
 
-auth.onAuthStateChanged(function(user){
-  if(user){
-    document.getElementById("accountName").innerText="Tài khoản";
-    document.getElementById("accountSub").innerText=user.email;
-    if(document.getElementById("accountModal").classList.contains("show")){
-      showLoggedPanel(user);
+    showLoggedPanel(currentUser);
+    updateAccountUI(currentUser);
+
+  }catch(error){
+    if(error.code===401){
+      message.innerText="Email hoặc mật khẩu không đúng.";
+    }else if(error.code===429){
+      message.innerText="Thử lại sau một lúc.";
+    }else{
+      message.innerText="Đăng nhập thất bại: "+error.message;
     }
-  }else{
-    document.getElementById("accountName").innerText="Khách hàng";
-    document.getElementById("accountSub").innerText="0 đ　⌄";
+  }finally{
+    button.disabled=false;
+    button.innerText="ĐĂNG NHẬP";
   }
-});
+}
 
+/* LOGOUT */
+async function logoutAccount(){
+  try{
+    await auth.deleteSession("current");
+
+    currentUser=null;
+    showLogin();
+
+    $("loginPassword").value="";
+    $("accountName").innerText="Khách hàng";
+    $("accountSub").innerText="0 đ　⌄";
+
+  }catch(error){
+    alert("Đăng xuất thất bại: "+error.message);
+  }
+}
+
+/* CHECK EXISTING SESSION */
+async function checkLogin(){
+  try{
+    currentUser=await auth.get();
+    updateAccountUI(currentUser);
+  }catch(error){
+    currentUser=null;
+    $("accountName").innerText="Khách hàng";
+    $("accountSub").innerText="0 đ　⌄";
+  }
+}
+
+/* EXPOSE FUNCTIONS FOR HTML BUTTONS */
+window.render=render;
+window.go=go;
+window.menu=menu;
+window.dark=dark;
+window.account=account;
+window.showRegister=showRegister;
+window.showLogin=showLogin;
+window.registerAccount=registerAccount;
+window.loginAccount=loginAccount;
+window.logoutAccount=logoutAccount;
+
+/* START */
 render();
+checkLogin();
+
 </script>
 </body>
 </html>
